@@ -1,0 +1,572 @@
+[
+ {
+  "index": "001",
+  "count": 7,
+  "place": "Mecca"
+ },
+ {
+  "index": "002",
+  "count": 286,
+  "place": "Medina"
+ },
+ {
+  "index": "003",
+  "count": 200,
+  "place": "Medina"
+ },
+ {
+  "index": "004",
+  "count": 176,
+  "place": "Medina"
+ },
+ {
+  "index": "005",
+  "count": 120,
+  "place": "Medina"
+ },
+ {
+  "index": "006",
+  "count": 165,
+  "place": "Mecca"
+ },
+ {
+  "index": "007",
+  "count": 206,
+  "place": "Mecca"
+ },
+ {
+  "index": "008",
+  "count": 75,
+  "place": "Medina"
+ },
+ {
+  "index": "009",
+  "count": 129,
+  "place": "Medina"
+ },
+ {
+  "index": "010",
+  "count": 109,
+  "place": "Mecca"
+ },
+ {
+  "index": "011",
+  "count": 123,
+  "place": "Mecca"
+ },
+ {
+  "index": "012",
+  "count": 111,
+  "place": "Mecca"
+ },
+ {
+  "index": "013",
+  "count": 43,
+  "place": "Medina"
+ },
+ {
+  "index": "014",
+  "count": 52,
+  "place": "Mecca"
+ },
+ {
+  "index": "015",
+  "count": 99,
+  "place": "Mecca"
+ },
+ {
+  "index": "016",
+  "count": 128,
+  "place": "Mecca"
+ },
+ {
+  "index": "017",
+  "count": 111,
+  "place": "Mecca"
+ },
+ {
+  "index": "018",
+  "count": 110,
+  "place": "Mecca"
+ },
+ {
+  "index": "019",
+  "count": 98,
+  "place": "Mecca"
+ },
+ {
+  "index": "020",
+  "count": 135,
+  "place": "Mecca"
+ },
+ {
+  "index": "021",
+  "count": 112,
+  "place": "Mecca"
+ },
+ {
+  "index": "022",
+  "count": 78,
+  "place": "Medina"
+ },
+ {
+  "index": "023",
+  "count": 118,
+  "place": "Mecca"
+ },
+ {
+  "index": "024",
+  "count": 64,
+  "place": "Medina"
+ },
+ {
+  "index": "025",
+  "count": 77,
+  "place": "Mecca"
+ },
+ {
+  "index": "026",
+  "count": 227,
+  "place": "Mecca"
+ },
+ {
+  "index": "027",
+  "count": 93,
+  "place": "Mecca"
+ },
+ {
+  "index": "028",
+  "count": 88,
+  "place": "Mecca"
+ },
+ {
+  "index": "029",
+  "count": 69,
+  "place": "Mecca"
+ },
+ {
+  "index": "030",
+  "count": 60,
+  "place": "Mecca"
+ },
+ {
+  "index": "031",
+  "count": 34,
+  "place": "Mecca"
+ },
+ {
+  "index": "032",
+  "count": 30,
+  "place": "Mecca"
+ },
+ {
+  "index": "033",
+  "count": 73,
+  "place": "Medina"
+ },
+ {
+  "index": "034",
+  "count": 54,
+  "place": "Mecca"
+ },
+ {
+  "index": "035",
+  "count": 45,
+  "place": "Mecca"
+ },
+ {
+  "index": "036",
+  "count": 83,
+  "place": "Mecca"
+ },
+ {
+  "index": "037",
+  "count": 182,
+  "place": "Mecca"
+ },
+ {
+  "index": "038",
+  "count": 88,
+  "place": "Mecca"
+ },
+ {
+  "index": "039",
+  "count": 75,
+  "place": "Mecca"
+ },
+ {
+  "index": "040",
+  "count": 85,
+  "place": "Mecca"
+ },
+ {
+  "index": "041",
+  "count": 54,
+  "place": "Mecca"
+ },
+ {
+  "index": "042",
+  "count": 53,
+  "place": "Mecca"
+ },
+ {
+  "index": "043",
+  "count": 89,
+  "place": "Mecca"
+ },
+ {
+  "index": "044",
+  "count": 59,
+  "place": "Mecca"
+ },
+ {
+  "index": "045",
+  "count": 37,
+  "place": "Mecca"
+ },
+ {
+  "index": "046",
+  "count": 35,
+  "place": "Mecca"
+ },
+ {
+  "index": "047",
+  "count": 38,
+  "place": "Medina"
+ },
+ {
+  "index": "048",
+  "count": 29,
+  "place": "Medina"
+ },
+ {
+  "index": "049",
+  "count": 18,
+  "place": "Medina"
+ },
+ {
+  "index": "050",
+  "count": 45,
+  "place": "Mecca"
+ },
+ {
+  "index": "051",
+  "count": 60,
+  "place": "Mecca"
+ },
+ {
+  "index": "052",
+  "count": 49,
+  "place": "Mecca"
+ },
+ {
+  "index": "053",
+  "count": 62,
+  "place": "Mecca"
+ },
+ {
+  "index": "054",
+  "count": 55,
+  "place": "Mecca"
+ },
+ {
+  "index": "055",
+  "count": 78,
+  "place": "Medina"
+ },
+ {
+  "index": "056",
+  "count": 96,
+  "place": "Mecca"
+ },
+ {
+  "index": "057",
+  "count": 29,
+  "place": "Medina"
+ },
+ {
+  "index": "058",
+  "count": 22,
+  "place": "Medina"
+ },
+ {
+  "index": "059",
+  "count": 24,
+  "place": "Medina"
+ },
+ {
+  "index": "060",
+  "count": 13,
+  "place": "Medina"
+ },
+ {
+  "index": "061",
+  "count": 14,
+  "place": "Medina"
+ },
+ {
+  "index": "062",
+  "count": 11,
+  "place": "Medina"
+ },
+ {
+  "index": "063",
+  "count": 11,
+  "place": "Medina"
+ },
+ {
+  "index": "064",
+  "count": 18,
+  "place": "Medina"
+ },
+ {
+  "index": "065",
+  "count": 12,
+  "place": "Medina"
+ },
+ {
+  "index": "066",
+  "count": 12,
+  "place": "Medina"
+ },
+ {
+  "index": "067",
+  "count": 30,
+  "place": "Mecca"
+ },
+ {
+  "index": "068",
+  "count": 52,
+  "place": "Mecca"
+ },
+ {
+  "index": "069",
+  "count": 52,
+  "place": "Mecca"
+ },
+ {
+  "index": "070",
+  "count": 44,
+  "place": "Mecca"
+ },
+ {
+  "index": "071",
+  "count": 28,
+  "place": "Mecca"
+ },
+ {
+  "index": "072",
+  "count": 28,
+  "place": "Mecca"
+ },
+ {
+  "index": "073",
+  "count": 20,
+  "place": "Mecca"
+ },
+ {
+  "index": "074",
+  "count": 56,
+  "place": "Mecca"
+ },
+ {
+  "index": "075",
+  "count": 40,
+  "place": "Mecca"
+ },
+ {
+  "index": "076",
+  "count": 31,
+  "place": "Medina"
+ },
+ {
+  "index": "077",
+  "count": 50,
+  "place": "Mecca"
+ },
+ {
+  "index": "078",
+  "count": 40,
+  "place": "Mecca"
+ },
+ {
+  "index": "079",
+  "count": 46,
+  "place": "Mecca"
+ },
+ {
+  "index": "080",
+  "count": 42,
+  "place": "Mecca"
+ },
+ {
+  "index": "081",
+  "count": 29,
+  "place": "Mecca"
+ },
+ {
+  "index": "082",
+  "count": 19,
+  "place": "Mecca"
+ },
+ {
+  "index": "083",
+  "count": 36,
+  "place": "Mecca"
+ },
+ {
+  "index": "084",
+  "count": 25,
+  "place": "Mecca"
+ },
+ {
+  "index": "085",
+  "count": 22,
+  "place": "Mecca"
+ },
+ {
+  "index": "086",
+  "count": 17,
+  "place": "Mecca"
+ },
+ {
+  "index": "087",
+  "count": 19,
+  "place": "Mecca"
+ },
+ {
+  "index": "088",
+  "count": 26,
+  "place": "Mecca"
+ },
+ {
+  "index": "089",
+  "count": 30,
+  "place": "Mecca"
+ },
+ {
+  "index": "090",
+  "count": 20,
+  "place": "Mecca"
+ },
+ {
+  "index": "091",
+  "count": 15,
+  "place": "Mecca"
+ },
+ {
+  "index": "092",
+  "count": 21,
+  "place": "Mecca"
+ },
+ {
+  "index": "093",
+  "count": 11,
+  "place": "Mecca"
+ },
+ {
+  "index": "094",
+  "count": 8,
+  "place": "Mecca"
+ },
+ {
+  "index": "095",
+  "count": 8,
+  "place": "Mecca"
+ },
+ {
+  "index": "096",
+  "count": 19,
+  "place": "Mecca"
+ },
+ {
+  "index": "097",
+  "count": 5,
+  "place": "Mecca"
+ },
+ {
+  "index": "098",
+  "count": 8,
+  "place": "Medina"
+ },
+ {
+  "index": "099",
+  "count": 8,
+  "place": "Medina"
+ },
+ {
+  "index": "100",
+  "count": 11,
+  "place": "Mecca"
+ },
+ {
+  "index": "101",
+  "count": 11,
+  "place": "Mecca"
+ },
+ {
+  "index": "102",
+  "count": 8,
+  "place": "Mecca"
+ },
+ {
+  "index": "103",
+  "count": 3,
+  "place": "Mecca"
+ },
+ {
+  "index": "104",
+  "count": 9,
+  "place": "Mecca"
+ },
+ {
+  "index": "105",
+  "count": 5,
+  "place": "Mecca"
+ },
+ {
+  "index": "106",
+  "count": 4,
+  "place": "Mecca"
+ },
+ {
+  "index": "107",
+  "count": 7,
+  "place": "Mecca"
+ },
+ {
+  "index": "108",
+  "count": 3,
+  "place": "Mecca"
+ },
+ {
+  "index": "109",
+  "count": 6,
+  "place": "Mecca"
+ },
+ {
+  "index": "110",
+  "count": 3,
+  "place": "Medina"
+ },
+ {
+  "index": "111",
+  "count": 5,
+  "place": "Mecca"
+ },
+ {
+  "index": "112",
+  "count": 4,
+  "place": "Mecca"
+ },
+ {
+  "index": "113",
+  "count": 5,
+  "place": "Mecca"
+ },
+ {
+  "index": "114",
+  "count": 6,
+  "place": "Mecca"
+ }
+]
