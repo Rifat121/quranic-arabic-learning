@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
-import { useSQLiteContext } from 'expo-sqlite';
 import { View } from 'react-native';
-import { expoDriver } from '../database/expoDriver';
+import { useLearnerDb } from '../database/LearnerDb';
 import { saveProfile } from '../database/profileRepo';
 import { evaluateSelfAssessment, type Area, type Rating } from '../features/onboarding/assessment';
 import { Btn, H, P, Page } from '../components/ui';
@@ -17,7 +16,7 @@ const OPTIONS: { label: string; value: Rating }[] = [{ label: 'No', value: 0 }, 
 const MINUTES = [15, 30, 45, 60];
 
 export default function Onboarding() {
-  const db = useSQLiteContext();
+  const db = useLearnerDb();
   const router = useRouter();
   const [ratings, setRatings] = useState<Partial<Record<Area, Rating>>>({});
   const [minutes, setMinutes] = useState<number | null>(null);
@@ -25,7 +24,7 @@ export default function Onboarding() {
 
   async function finish() {
     const result = evaluateSelfAssessment(ratings as Record<Area, Rating>, minutes!);
-    await saveProfile(expoDriver(db), { teachingLanguage: 'bn', dailyMinutes: minutes!, level: result.level, recommendedStartDay: result.recommendedStartDay }, Date.now());
+    await saveProfile(db, { teachingLanguage: 'bn', dailyMinutes: minutes!, level: result.level, recommendedStartDay: result.recommendedStartDay }, Date.now());
     router.replace('/');
   }
 

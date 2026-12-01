@@ -1,6 +1,6 @@
 import { openNodeDriver } from '../../test-utils/nodeSqliteDriver';
 import { runMigrations } from '../migrations';
-import { applyAnswersToCards, listDueItems, countDue } from '../revisionRepo';
+import { applyAnswersToCards, listDueItems, countDue, listWeakTopics, listStudiedRoots } from '../revisionRepo';
 
 const DAY = 24 * 60 * 60 * 1000;
 async function open() {
@@ -38,5 +38,22 @@ describe('revision cards', () => {
     expect(await listDueItems(db, 500, 10)).toEqual(['b', 'a']);
     expect(await listDueItems(db, 500, 1)).toEqual(['b']);
     expect(await countDue(db, 500)).toBe(2);
+  });
+});
+
+
+describe('weak and studied roots', () => {
+  test('weak topics: most wrong answers first, ties by topic, limited, fixtures ignored', async () => {
+    const db = await open();
+    await db.run('INSERT INTO quiz_attempts (id, quiz_id, correct, total, taken_at) VALUES (1, ?, 0, 0, 0)', ['q']);
+    const rows: [string, number][] = [['b', 0], ['b', 0], ['a', 0], ['c', 0], ['c', 0], ['c', 0], ['ok', 1], ['fixture', 0]];
+    for (const [topic, correct] of rows) await db.run('INSERT INTO quiz_answers (attempt_id, question_id, topic, correct) VALUES (1, ?, ?, ?)', ['x', topic, correct]);
+    expect(await listWeakTopics(db, 10)).toEqual(['c', 'b', 'a']);
+    expect(await listWeakTopics(db, 2)).toEqual(['c', 'b']);
+  });
+  test('studied roots are all items that have a revision card', async () => {
+    const db = await open();
+    await db.run('INSERT INTO revision_cards (item_id, box, due_at) VALUES (?,?,?), (?,?,?)', ['x', 1, 9, 'y', 3, 9]);
+    expect((await listStudiedRoots(db)).sort()).toEqual(['x', 'y']);
   });
 });

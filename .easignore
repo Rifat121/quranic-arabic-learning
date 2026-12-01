@@ -1,0 +1,8 @@
+# EAS cloud builds use this file instead of .gitignore.
+# assets/content.db is NOT listed on purpose: the app needs it inside the APK.
+node_modules/
+dist/
+.expo/
+.git/
+content-build/
+content-source/

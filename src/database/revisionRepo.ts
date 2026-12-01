@@ -23,3 +23,14 @@ export async function listDueItems(db: SqlDriver, now: number, limit: number): P
 export async function countDue(db: SqlDriver, now: number): Promise<number> {
   return (await db.getFirst<{ n: number }>('SELECT COUNT(*) AS n FROM revision_cards WHERE due_at <= ?', [now]))!.n;
 }
+
+// Roots with the most wrong answers first (ties by root); old test fixtures are ignored.
+export async function listWeakTopics(db: SqlDriver, limit: number): Promise<string[]> {
+  const rows = await db.all<{ topic: string }>(
+    "SELECT topic FROM quiz_answers WHERE correct = 0 AND topic <> 'fixture' GROUP BY topic ORDER BY COUNT(*) DESC, topic LIMIT ?", [limit]);
+  return rows.map((r) => r.topic);
+}
+
+export async function listStudiedRoots(db: SqlDriver): Promise<string[]> {
+  return (await db.all<{ item_id: string }>('SELECT item_id FROM revision_cards')).map((r) => r.item_id);
+}

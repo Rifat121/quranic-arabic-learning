@@ -1,0 +1,5 @@
+{
+  "_help": "Remove a translation id from the list, or set footnotes to false, to make the app smaller. Then run npm run content:db.",
+  "translations": ["quranenc-bengali-zakaria", "tanzil-bn-bengali", "tanzil-bn-hoque"],
+  "footnotes": true
+}

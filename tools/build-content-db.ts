@@ -6,13 +6,20 @@ import { writeContentDb } from '../src/content/contentDb';
 import { contentCounts } from '../src/content/contentRepo';
 import { SOURCES } from '../src/content/sources';
 import { countsMatch } from '../src/content/countsMatch';
+import { applyConfig, parseConfig } from '../src/content/config';
 import type { ContentData } from '../src/content/build';
 
 async function main() {
   const root = path.resolve(__dirname, '..');
   const jsonPath = path.join(root, 'content-build', 'content.json');
   if (!fs.existsSync(jsonPath)) { console.error('Run npm run content:build first.'); process.exit(1); }
-  const data: ContentData = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+  let data: ContentData = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+  const cfgPath = path.join(root, 'content.config.json');
+  if (fs.existsSync(cfgPath)) {
+    const applied = applyConfig(data, parseConfig(JSON.parse(fs.readFileSync(cfgPath, 'utf8'))));
+    data = applied.data;
+    for (const n of applied.notes) console.warn(n);
+  }
   const dbPath = path.join(root, 'assets', 'content.db');
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
   for (const f of [dbPath, `${dbPath}-wal`, `${dbPath}-shm`, `${dbPath}-journal`]) if (fs.existsSync(f)) fs.rmSync(f);
@@ -24,7 +31,7 @@ async function main() {
   await db.exec('PRAGMA journal_mode = DELETE');
   db.close();
 
-  const expected = { ayat: data.quran.length, wordRoots: data.wordRoots.length, translations: Object.fromEntries(data.translations.map((t) => [t.id, t.rows.length])) };
+  const expected = { ayat: data.quran.length, words: (data.words ?? []).length, wordsWithRoot: (data.words ?? []).filter((w) => w.root !== null).length, translations: Object.fromEntries(data.translations.map((t) => [t.id, t.rows.length])) };
   if (!countsMatch(counts, expected)) {
     console.error('Counts in the database do not match content.json:', { counts, expected });
     process.exit(2);
@@ -36,5 +43,6 @@ async function main() {
   );
   const mb = (fs.statSync(dbPath).size / 1024 / 1024).toFixed(1);
   console.log(JSON.stringify({ ok: true, counts, sizeMB: mb, version }, null, 2));
+  console.log('Run npm run content:size to see where the space goes. content.config.json can leave out a translation or the footnotes.');
 }
 main();

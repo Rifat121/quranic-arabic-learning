@@ -13,9 +13,9 @@ export async function getAyahAlignment(db: SqlDriver, surah: number): Promise<Re
 }
 
 export async function findRootOccurrences(db: SqlDriver, root: string, limit = 200) {
-  const total = (await db.getFirst<{ n: number }>('SELECT COUNT(*) AS n FROM word_roots WHERE root = ?', [root]))!.n;
+  const total = (await db.getFirst<{ n: number }>('SELECT COUNT(*) AS n FROM words WHERE root = ?', [root]))!.n;
   const rows = await db.all<{ surah: number; ayah: number; word: number }>(
-    'SELECT surah, ayah, word FROM word_roots WHERE root = ? ORDER BY surah, ayah, word LIMIT ?', [root, limit]);
+    'SELECT surah, ayah, word FROM words WHERE root = ? ORDER BY surah, ayah, word LIMIT ?', [root, limit]);
   return { total, rows };
 }
 
@@ -35,10 +35,7 @@ export const getTranslationAyat = (db: SqlDriver, translationId: string, surah: 
   );
 
 export const getRootsForAyah = (db: SqlDriver, surah: number, ayah: number) =>
-  db.all<{ word: number; root: string | null; rootRaw: string }>(
-    'SELECT word, root, root_raw AS rootRaw FROM word_roots WHERE surah = ? AND ayah = ? ORDER BY word',
-    [surah, ayah],
-  );
+  db.all<{ word: number; root: string }>('SELECT word, root FROM words WHERE surah = ? AND ayah = ? AND root IS NOT NULL ORDER BY word', [surah, ayah]);
 
 export type ContentSource = {
   id: string; role: string; language: string; name: string; url: string; licence: string;
@@ -52,11 +49,12 @@ export async function getContentSources(db: SqlDriver): Promise<ContentSource[]>
 
 export async function contentCounts(db: SqlDriver) {
   const ayat = (await db.getFirst<{ n: number }>('SELECT COUNT(*) AS n FROM ayat'))!.n;
-  const wordRoots = (await db.getFirst<{ n: number }>('SELECT COUNT(*) AS n FROM word_roots'))!.n;
+  const words = (await db.getFirst<{ n: number }>('SELECT COUNT(*) AS n FROM words'))!.n;
+  const wordsWithRoot = (await db.getFirst<{ n: number }>('SELECT COUNT(*) AS n FROM words WHERE root IS NOT NULL'))!.n;
   const rows = await db.all<{ id: string; n: number }>('SELECT translation_id AS id, COUNT(*) AS n FROM translation_ayat GROUP BY translation_id');
   const translations: Record<string, number> = {};
   for (const r of rows) translations[r.id] = r.n;
-  return { ayat, wordRoots, translations };
+  return { ayat, words, wordsWithRoot, translations };
 }
 
 export const listRoots = (db: SqlDriver, offset: number, limit: number) =>
@@ -66,17 +64,18 @@ export const getRootInfo = (db: SqlDriver, root: string) =>
   db.getFirst<{ root: string; occurrences: number; rank: number }>('SELECT root, occurrences, rank FROM roots WHERE root = ?', [root]);
 
 export const getRootMeanings = (db: SqlDriver, root: string, limit: number) =>
-  db.all<{ bn: string; count: number }>('SELECT TRIM(bn) AS bn, COUNT(*) AS count FROM words WHERE root = ? AND TRIM(bn) <> \'\' GROUP BY TRIM(bn) ORDER BY count DESC, bn LIMIT ?', [root, limit]);
-
-export const getRootWords = (db: SqlDriver, root: string, limit: number) =>
-  db.all<{ surah: number; ayah: number; word: number; arabic: string; bn: string; en: string; rootV04: string | null }>(
-    'SELECT surah, ayah, word, arabic, bn, en, root_v04 AS rootV04 FROM words WHERE root = ? ORDER BY surah, ayah, word LIMIT ?', [root, limit]);
+  db.all<{ bn: string; count: number }>('SELECT bn, count FROM root_meanings WHERE root = ? ORDER BY rank LIMIT ?', [root, limit]);
 
 export const getRootForms = (db: SqlDriver, root: string, limit: number) =>
-  db.all<{ arabic: string; count: number }>(
-    'SELECT arabic, COUNT(*) AS count FROM words w WHERE root = ? AND NOT EXISTS (SELECT 1 FROM words x WHERE x.arabic = w.arabic AND (x.root IS NULL OR x.root <> ?)) GROUP BY arabic ORDER BY count DESC, arabic LIMIT ?',
-    [root, root, limit],
-  );
+  db.all<{ arabic: string; count: number; exampleBn: string; exampleRef: string }>(
+    'SELECT arabic, count, example_bn AS exampleBn, example_ref AS exampleRef FROM root_forms WHERE root = ? ORDER BY count DESC, arabic LIMIT ?', [root, limit]);
+
+export const getMeaningPool = (db: SqlDriver, perRoot: number) =>
+  db.all<{ root: string; bn: string }>('SELECT root, bn FROM root_meanings WHERE rank <= ?', [perRoot]);
+
+export async function listAllRoots(db: SqlDriver): Promise<string[]> {
+  return (await db.all<{ root: string }>('SELECT root FROM roots ORDER BY rank')).map((r) => r.root);
+}
 
 export async function rootCoverage(db: SqlDriver, topN: number) {
   const covered = (await db.getFirst<{ n: number }>('SELECT COALESCE(SUM(occurrences), 0) AS n FROM roots WHERE rank <= ?', [topN]))!.n;

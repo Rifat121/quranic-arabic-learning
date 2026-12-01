@@ -1,5 +1,6 @@
 import type { MultipleChoiceQuestion } from '../practice/quizEngine';
 import type { RootStat } from '../../content/rootStats';
+import { pickSimilarMeanings, pickSimilarRoots } from './similarity';
 
 export type RootLesson = { number: number; roots: string[] };
 
@@ -50,13 +51,12 @@ export function makeLessonQuestions(cards: RootCard[], pools: Pools, rng: () => 
   const out: MultipleChoiceQuestion[] = [];
   for (const card of cards) {
     if (card.form) {
-      const others = shuffle([...new Set(pools.roots.filter((r) => r !== card.root))], rng).slice(0, 3);
+      const others = pickSimilarRoots(card.root, card.form, pools.roots, 3, rng);
       if (others.length === 3) out.push(build(`form:${card.root}`, card.root, `Which root does this word come from?\n\n${card.form}`, card.root, others, rng));
     }
     if (card.meanings.length > 0) {
       const correct = card.meanings[Math.floor(rng() * Math.min(3, card.meanings.length))];
-      const used = new Set(card.allMeanings);
-      const others = shuffle([...new Set(pools.meanings.filter((m) => !used.has(m)))], rng).slice(0, 3);
+      const others = pickSimilarMeanings(correct, pools.meanings, new Set(card.allMeanings), 3, rng);
       if (others.length === 3) out.push(build(`mean:${card.root}`, card.root, `Which Bangla meaning is used for words of the root ${card.root}?`, correct, others, rng));
     }
   }

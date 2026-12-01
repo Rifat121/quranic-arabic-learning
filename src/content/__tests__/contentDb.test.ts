@@ -59,13 +59,6 @@ describe('content database', () => {
       { ayah: 1, text: 'Z-1-1', footnotes: 'FN-1-1' }, { ayah: 2, text: 'Z-1-2', footnotes: '' } ]);
     expect((await getTranslationAyat(db, 'tanzil-bn-bengali', 2))[0].text).toBe('K-2-1');
   });
-  test('roots for an ayah come back in word order; unconvertible root keeps raw form', async () => {
-    const db = await open();
-    expect(await getRootsForAyah(db, 1, 1)).toEqual([
-      { word: 1, root: 'ROOT-AR-SDR', rootRaw: 'Sdr' }, { word: 3, root: 'ROOT-AR-KTB', rootRaw: 'ktb' } ]);
-    expect(await getRootsForAyah(db, 1, 2)).toEqual([{ word: 2, root: null, rootRaw: 'zzz' }]);
-    expect(await getRootsForAyah(db, 2, 1)).toEqual([]);
-  });
   test('only sources actually present are stored, with terms and header lines preserved', async () => {
     const s = await getContentSources(await open());
     expect(s.map((x) => x.id).sort()).toEqual(['qac-morphology-0.4', 'quranenc-bengali-zakaria', 'surah-info-quranjson', 'surah-names-ar', 'tanzil-bn-bengali', 'tanzil-uthmani']);
@@ -82,14 +75,9 @@ describe('content database', () => {
     expect(await getAyahPrefixWords(db, 2)).toEqual({ 1: 4 });
     expect(await getAyahPrefixWords(db, 1)).toEqual({});
   });
-  test('find a root: total and locations in order', async () => {
-    const db = await open();
-    expect(await findRootOccurrences(db, 'ROOT-AR-KTB')).toEqual({ total: 1, rows: [{ surah: 1, ayah: 1, word: 3 }] });
-    expect(await findRootOccurrences(db, 'NOPE')).toEqual({ total: 0, rows: [] });
-  });
   test('counts for verification', async () => {
     expect(await contentCounts(await open())).toEqual({
-      ayat: 3, wordRoots: 3, translations: { 'quranenc-bengali-zakaria': 3, 'tanzil-bn-bengali': 3 } });
+      ayat: 3, words: 0, wordsWithRoot: 0, translations: { 'quranenc-bengali-zakaria': 3, 'tanzil-bn-bengali': 3 } });
   });
   test('writing twice into the same database fails loudly instead of duplicating', async () => {
     const db = await open();
@@ -97,7 +85,7 @@ describe('content database', () => {
   });
 });
 
-import { listRoots, getRootInfo, getRootWords, getRootMeanings, getRootForms, rootCoverage } from '../contentRepo';
+import { listRoots, getRootInfo, getRootMeanings, getRootForms, rootCoverage, getMeaningPool, listAllRoots } from '../contentRepo';
 
 describe('root tables', () => {
   const rd: ContentData = {
@@ -117,6 +105,23 @@ describe('root tables', () => {
     await writeContentDb(db, rd, SOURCES, { builtAt: 'x' });
     return db;
   }
+  test('roots of one ayah in word order; words without a root are left out', async () => {
+    const db = await openRoots();
+    expect(await getRootsForAyah(db, 1, 1)).toEqual([{ word: 1, root: 'R1' }, { word: 2, root: 'R1' }]);
+    expect(await getRootsForAyah(db, 2, 1)).toEqual([{ word: 1, root: 'R2' }]);
+    expect(await getRootsForAyah(db, 3, 1)).toEqual([]);
+  });
+  test('find a root: total and locations in order', async () => {
+    const db = await openRoots();
+    expect(await findRootOccurrences(db, 'R1')).toEqual({ total: 3, rows: [{ surah: 1, ayah: 1, word: 1 }, { surah: 1, ayah: 1, word: 2 }, { surah: 1, ayah: 2, word: 1 }] });
+    expect(await findRootOccurrences(db, 'NOPE')).toEqual({ total: 0, rows: [] });
+  });
+  test('the words table keeps only locations and roots (no stored Arabic, Bangla or English text), and the old roots table is gone', async () => {
+    const db = await openRoots();
+    const cols = (await db.all<{ name: string }>("SELECT name FROM pragma_table_info('words')")).map((c) => c.name);
+    expect(cols).toEqual(['surah', 'ayah', 'word', 'root']);
+    expect(await db.all("SELECT name FROM sqlite_master WHERE name = 'word_roots'")).toEqual([]);
+  });
   test('roots listed by rank with paging', async () => {
     const db = await openRoots();
     expect(await listRoots(db, 0, 1)).toEqual([{ root: 'R1', occurrences: 3, rank: 1 }]);
@@ -127,14 +132,6 @@ describe('root tables', () => {
     expect(await getRootInfo(db, 'R1')).toEqual({ root: 'R1', occurrences: 3, rank: 1 });
     expect(await getRootInfo(db, 'NOPE')).toBeNull();
     expect(await getRootMeanings(db, 'R1', 5)).toEqual([{ bn: 'M1', count: 2 }, { bn: 'M2', count: 1 }]);
-  });
-  test('words of a root in reading order, with the root from the other source', async () => {
-    const w = await getRootWords(await openRoots(), 'R1', 10);
-    expect(w.map((x) => `${x.surah}:${x.ayah}:${x.word}`)).toEqual(['1:1:1', '1:1:2', '1:2:1']);
-    expect(w[1]).toMatchObject({ arabic: 'AW2', bn: 'M2', rootV04: null });
-  });
-  test('coverage of the top N roots', async () => {
-    expect(await rootCoverage(await openRoots(), 1)).toEqual({ covered: 3, total: 4 });
   });
   test('forms used only with this root, most frequent first', async () => {
     const db = openNodeDriver(':memory:');
@@ -147,7 +144,11 @@ describe('root tables', () => {
       { surah: 3, ayah: 1, word: 5, arabic: 'NOROOT', bn: 'M', en: 'E', root: null, rootV04: null },
     ] };
     await writeContentDb(db, more, SOURCES, { builtAt: 'x' });
-    expect(await getRootForms(db, 'R1', 5)).toEqual([{ arabic: 'AW1', count: 2 }, { arabic: 'AW2', count: 1 }, { arabic: 'AW3', count: 1 }]);
+    expect(await getRootForms(db, 'R1', 5)).toEqual([
+      { arabic: 'AW1', count: 2, exampleBn: 'M1', exampleRef: '1:1' },
+      { arabic: 'AW2', count: 1, exampleBn: 'M2', exampleRef: '1:1' },
+      { arabic: 'AW3', count: 1, exampleBn: 'M1', exampleRef: '1:2' },
+    ]);
   });
   test('the two new sources are stored with their licence entries', async () => {
     const s = await getContentSources(await openRoots());

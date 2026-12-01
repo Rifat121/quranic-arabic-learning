@@ -56,3 +56,19 @@ Next after choices: write failing import-validation tests first (verbatim text, 
 - User's real build: alignment 6120 of 6236 matched after the pause-sign fix. Remaining mismatches included the first ayah of surahs 2,3,4,5,6,7,8,10 with exactly 4 extra words (Bismillah at the start of verse 1 in the Arabic file; the corpus counts it separately). Now handled: the prefix text is taken from the file's own 1:1, excluded from the word count, and stored as prefix_words; word display shows those words without roots.
 - User's real v0.4-vs-fork comparison: compared 49,894; exact 39,871; hamza-only 9,713; different 310; only v0.4 73; only fork 374. Content DB 32.9 MB.
 - To check after the next run: how many ayat still mismatch (use npm run content:inspect -- 2:181 for a sample).
+
+## Update 2026-11-29: phone-test fixes (see docs/ISSUES.md)
+- Performance: root forms and meanings are precomputed tables (root_forms, root_meanings); one shared content connection opened at app start; notes loaded per surah.
+- Quiz: lookalike roots and lookalike Bangla options, random forms per attempt, result summary, retake; Practice modes (weak, mixed, due, random).
+- UI: theme system (light/dark, 4 colours, 2 size settings) stored in the settings table; tab icons (@expo/vector-icons, added to package.json); Quran back button; root search messages and "Find this root in the Quran".
+- Removed the old 60-day lesson/[day] screen and fixture quiz from the app (curriculum module and tests remain).
+- 231 tests pass; Android bundle check passes with content database. NOT yet checked on a phone.
+- To get these on the phone: unzip over the folder, npm run update, then rebuild the APK (npx eas-cli@latest build -p android --profile preview) or test in Expo Go (npx expo start --clear).
+
+## Update 2026-11-30: second phone-test round (see docs/ISSUES.md 12-14)
+- Quran: results open at the ayah (highlighted, searched root marked), search results kept when going back.
+- Content file slimmed: WITHOUT ROWID tables, no English/Bangla/Arabic per word (examples stored with each root form), no old roots table (roots per ayah and root search now use the corrected roots in the words table). Roots from v0.4 are still compared at build time and reported.
+- content.config.json (translations, footnotes), npm run content:size.
+- Android: arm64 only; force-dark off (plugin plugins/withNoForceDark.js, checked via prebuild); userInterfaceStyle automatic; Appearance.setColorScheme follows the app's mode setting.
+- Old content-<version>.db copies are deleted at start (best effort, not verified on a device).
+- 236 tests pass; bundle check passes. Not yet checked on a phone.

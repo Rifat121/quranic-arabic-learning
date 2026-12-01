@@ -31,3 +31,6 @@ export const listAllNotes = (db: SqlDriver) =>
 export async function deleteNote(db: SqlDriver, id: number) {
   await db.run('DELETE FROM notes WHERE id = ?', [id]);
 }
+
+export const listNotesBySurah = (db: SqlDriver, surah: number) =>
+  db.all<{ id: number; ayah: number; body: string; createdAt: number }>('SELECT id, ayah, body, created_at AS createdAt FROM notes WHERE surah = ? ORDER BY ayah, created_at, id', [surah]);

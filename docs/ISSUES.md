@@ -1,0 +1,21 @@
+# Issues reported from phone testing (2026-11-29) - tracking
+
+Status: OPEN / FIXED-UNTESTED (fixed in code and tests, needs a phone check) / VERIFIED (confirmed on phone)
+
+| # | Issue | Priority | Status | What was done |
+|---|---|---|---|---|
+| 1 | Lesson page shows "loading" for minutes | Very high | FIXED-UNTESTED | Cause measured: the query for example word forms took 8-16 s per root even on a fast computer (no index, scanned all 77k words per word). Forms are now computed once when content is built. Lesson queries for 5 roots now take about 13 ms on the same data. |
+| 2 | Quiz "preparing questions" takes minutes | Very high | FIXED-UNTESTED | Same cause as 1. Question building now takes about 30-100 ms on a fast computer (similarity work is cached). |
+| 3 | Quran slow on selecting a surah; tab sometimes hangs until app is reopened | High | FIXED-UNTESTED | The content database is now opened once for the whole app (before, every screen reopened it, which can hang). Notes are loaded with one query per surah instead of one per ayah (286 queries in Surah 2). Lists render in small batches. |
+| 4 | Back button from a surah goes to Home | High | FIXED-UNTESTED | The back button now returns to the surah list (also from Bookmarks and notes). |
+| 5 | Quiz options too easy | High | FIXED-UNTESTED | Wrong root options are lookalike roots: they share letters with the answer and are chosen to fit the letters of the given word. Wrong Bangla options read like the answer (similar spelling) but are never a meaning that root really uses. A retake shows different words. |
+| 6 | Quiz result: retake and summary | Medium | FIXED-UNTESTED | Result shows score, then every question with your answer and the correct answer. Button to retake with new questions from the same roots. |
+| 7 | Practice tab empty after wrong answers | High | FIXED-UNTESTED | Practice always offers questions: weak roots (any wrong answer), mixed practice (roots you studied), due reviews, and random practice from the 100 most common roots. |
+| 8 | Root search: English input did nothing; copy/paste | Medium | FIXED-UNTESTED | A message now explains what to type. Arabic text in lessons can be copied (press and hold). Each lesson root card has "Find this root in the Quran", which opens the search already filled in. |
+| 9 | Tab icons default | Low | FIXED-UNTESTED | Real icons for all six tabs (filled when selected). |
+| 10 | Quran tab: sources and typography test hard to see | Low | FIXED-UNTESTED | Two clear buttons at the top of the Quran tab; both also in Settings > About. Sources screen redrawn as cards (it had nested scrolling before). |
+| 11 | Settings: themes, font size, colours, light/dark | Medium | FIXED-UNTESTED | Settings > Appearance: mode (phone setting / light / dark), four colours, text size, Arabic text size, with a preview. All screens, headers and tab bar follow it. Every colour combination is checked by tests for readable contrast. |
+| 12 | "Find this root in the Quran" opens the surah at its beginning | Medium | FIXED-UNTESTED | A tapped search result now opens the surah scrolled to that ayah, with the ayah highlighted and roots switched on with the searched root marked. Back returns to the same search results. |
+| 13 | Light mode looks almost the same as dark mode | Medium | FIXED-UNTESTED (cause not confirmed) | Most likely cause: Android's automatic "force dark" re-colouring the app. Now switched off for the app, the app tells Android which scheme it uses, and Settings shows "now showing light/dark colours". If light still looks dark, send a screenshot. |
+| 14 | App size close to 110 MB | Medium | FIXED-UNTESTED | (a) Older content copies left on the phone by earlier builds (each about the size of one content file) are deleted at start. (b) The Android app is built for arm64 phones only (most modern phones) instead of four chip types. (c) The content file is slimmer: on the same data it went from 17.5 MB to about 10 MB; the real file is expected to drop from 32.9 MB to roughly 20 MB. (d) content.config.json can leave out a translation or the footnotes. `npm run content:size` shows where the space goes. |
+| - | Notification reminder works | - | VERIFIED | |

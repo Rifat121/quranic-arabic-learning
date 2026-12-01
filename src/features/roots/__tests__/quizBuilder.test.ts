@@ -27,14 +27,14 @@ async function open() {
 
 describe('quizBuilder', () => {
   test('cards: a form used only with the root, top meanings, and all meanings', async () => {
-    const [c] = await cardsForRoots(await open(), ['R2']);
+    const [c] = await cardsForRoots(await open(), ['R2'], seededRng(1));
     expect(c.root).toBe('R2');
     expect(c.form).toMatch(/^F2/);
     expect(c.meanings.slice().sort()).toEqual(['B20', 'B21']);
     expect(c.allMeanings.slice().sort()).toEqual(['B20', 'B21']);
   });
   test('pools: other roots and meanings from other roots', async () => {
-    const p = await poolsFor(await open(), seededRng(1));
+    const p = await poolsFor(await open());
     expect(p.roots.sort()).toEqual(['R1', 'R2', 'R3', 'R4', 'R5', 'R6']);
     expect(p.meanings.length).toBeGreaterThan(3);
   });

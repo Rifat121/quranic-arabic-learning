@@ -1,6 +1,6 @@
 import { openNodeDriver } from '../../test-utils/nodeSqliteDriver';
 import { runMigrations } from '../migrations';
-import { toggleBookmark, isBookmarked, listBookmarks, addNote, listNotesForAyah, listAllNotes, deleteNote } from '../bookmarkRepo';
+import { toggleBookmark, isBookmarked, listBookmarks, addNote, listNotesForAyah, listAllNotes, deleteNote, listNotesBySurah } from '../bookmarkRepo';
 
 async function open() {
   const db = openNodeDriver(':memory:');
@@ -49,5 +49,17 @@ describe('notes', () => {
     await addNote(db, 1, 1, 'a', 100);
     await addNote(db, 1, 2, 'b', 300);
     expect((await listAllNotes(db)).map((n) => n.body)).toEqual(['b', 'a']);
+  });
+});
+
+
+describe('notes for a whole surah in one query', () => {
+  test('ordered by ayah then time, other surahs excluded', async () => {
+    const db = await open();
+    await addNote(db, 2, 9, 'late', 100);
+    await addNote(db, 2, 3, 'second', 200);
+    await addNote(db, 2, 3, 'first', 100);
+    await addNote(db, 5, 1, 'other', 100);
+    expect((await listNotesBySurah(db, 2)).map((n) => `${n.ayah}:${n.body}`)).toEqual(['3:first', '3:second', '9:late']);
   });
 });

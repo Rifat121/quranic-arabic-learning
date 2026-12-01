@@ -20,6 +20,7 @@ npm run typecheck
 Limit: Expo Go supports only the latest SDK. If the store version of Expo Go does not yet support SDK 58, use the APK route.
 
 ## Build APK in the cloud (no Android Studio)
+Before building: run `npm run update` so `assets/content.db` exists. The file `.easignore` makes sure that file is uploaded while your downloaded source files are not.
 1. Make a free Expo account at expo.dev.
 2. `npx eas-cli@latest login`
 3. `npx eas-cli@latest build -p android --profile preview` (answer prompts; first run may ask to link the project).
@@ -54,6 +55,12 @@ After placing the downloaded files as described in `content-source/README.md`:
 2. `npm run content:db`     (makes `assets/content.db` and updates `src/content/contentAsset.ts`)
 3. `npx expo start --clear` and open the Quran tab. For an APK, build again after step 2.
 Re-run steps 1-3 whenever the source files change. The phone keeps older copies of the content file (about the size of content.db each); clearing the app's storage removes them.
+
+## App size
+- The Android app is built for arm64 phones only (`expo-build-properties` in app.json). Very old 32-bit phones cannot install it.
+- Each app build uses its own content file on the phone and removes the copies left by older builds.
+- `npm run content:size` shows where the space in `assets/content.db` goes. `content.config.json` can leave out a translation id or set footnotes to false; then run `npm run content:db` again.
+- To free space immediately after updating, export a backup in Settings, then clear the app's storage (Android Settings > Apps) and restore the backup.
 
 ## Known limitations
 See docs/HANDOFF.md.
